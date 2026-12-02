@@ -29,13 +29,13 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--f-ui);padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:1110;background:var(--bg)}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--info)}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:1100;background:var(--bg);border-bottom:1px solid var(--line)}
 .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 0 8px}
 .brand{display:flex;align-items:baseline;gap:10px;margin-right:auto;min-width:0}
 .brandmark{width:22px;height:auto;align-self:center}
@@ -130,7 +130,7 @@ select,input[type=text],input[type=url],input[type=datetime-local],textarea{back
 .seg button.on{background:var(--line2);color:var(--fg)}
 
 /* AFD */
-.imp textarea{display:block;width:100%;min-height:calc(100vh - 230px);min-height:calc(100dvh - 230px);resize:vertical;border:0;border-radius:4px;background:var(--panel);color:var(--fg);padding:20px 24px;font:500 28px/1.45 var(--f-ui);letter-spacing:.005em}
+.imp textarea{display:block;width:100%;height:calc(100vh - 230px);height:calc(100dvh - 230px);min-height:240px;resize:vertical;overflow:auto;border:0;border-radius:4px;background:var(--panel);color:var(--fg);padding:20px 24px;font:500 28px/1.45 var(--f-ui);letter-spacing:.005em}
 .imp textarea::placeholder{color:var(--dim)}
 .imp textarea:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .impconfirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--crit);border-radius:4px;background:var(--panel)}
@@ -152,7 +152,7 @@ canvas.chart{width:100%;display:block}
 .wallbar{display:none}
 body.wall{font-size:16px;padding-top:max(64px,env(safe-area-inset-top,0px))}
 body.wall header{display:none}
-body.wall .wallbar{display:flex;flex-wrap:wrap;position:fixed;z-index:40;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));left:max(10px,env(safe-area-inset-left,0px));justify-content:flex-end;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line)}
+body.wall .wallbar{display:flex;flex-wrap:wrap;position:fixed;z-index:1120;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));left:max(10px,env(safe-area-inset-left,0px));justify-content:flex-end;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line)}
 .wbclock{font:600 15px var(--f-mono);font-variant-numeric:tabular-nums} .wbclock b{color:var(--muted);font-size:11px;margin-right:6px}
 .wbtab{font-weight:700;letter-spacing:.04em;min-width:10ch;text-align:center;margin-right:auto;order:-1;font-size:18px}
 .wblinks{display:inline-flex;gap:8px}
@@ -168,7 +168,7 @@ body.wall .kv b{font-size:30px} body.wall .kv span{font-size:13px}
 body.wall .sum b{font-size:28px} body.wall .sum span{font-size:13px}
 body.wall .ltg .t{font-size:18px}
 body.wall .next .t,body.wall .next .c{font-size:26px}
-body.wall .imp textarea{font-size:36px;min-height:calc(100vh - 170px);min-height:calc(100dvh - 170px)}
+body.wall .imp textarea{font-size:36px;height:calc(100vh - 170px);height:calc(100dvh - 170px)}
 body.wall #impClear,body.wall #impGuess{display:none}
 body.wall .windy iframe{height:calc(100vh - 230px);height:calc(100dvh - 230px)}
 body.wall .note,body.wall form.add,body.wall .del{display:none}
@@ -316,18 +316,18 @@ body.wall .thkey .note,body.wall #thCarry,body.wall #thClear,body.wall #thAutoBt
 .healthbtn{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--f-ui);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
 .healthbtn i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .healthbtn.warn i{background:var(--warn)} .healthbtn.crit i{background:var(--crit)} .healthbtn.idle i{background:var(--dim)}
-.healthpop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:300px;background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:6px;box-shadow:0 8px 24px #0006}
+.healthpop{position:absolute;right:0;top:calc(100% + 6px);z-index:1150;max-height:70vh;overflow:auto;min-width:300px;background:var(--raised);border:1px solid var(--line2);border-radius:6px;padding:6px;box-shadow:0 8px 24px #0006}
 .healthpop button{display:flex;width:100%;justify-content:space-between;gap:12px;background:none;border:0;border-radius:4px;padding:6px 8px;color:var(--fg);cursor:pointer;text-align:left;font-size:13px}
 .healthpop button:hover{background:var(--line)}
 .healthpop .hp-none{padding:6px 8px;color:var(--muted);font-size:13px}
-.keyhelp{position:fixed;inset:0;z-index:90;background:#0009;display:grid;place-items:center;padding:16px}
+.keyhelp{position:fixed;inset:0;z-index:1200;background:#0009;display:grid;place-items:center;padding:16px}
 .keyhelp>div{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:18px 22px;max-width:640px;width:100%;max-height:90vh;overflow:auto}
 .keyhelp h3{margin:0 0 10px;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
 .keyhelp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
 .keyhelp dt{font:600 13px var(--f-mono);color:var(--accent);white-space:nowrap} .keyhelp dd{margin:0;font-size:14px}
 .keyhelp .cols{columns:2;column-gap:24px;font-size:14px;margin:10px 0 14px} .keyhelp .cols div{break-inside:avoid;padding:1px 0}
 .keyhelp .cols b{font-family:var(--f-mono);color:var(--accent);display:inline-block;min-width:2.2em}
-.jumpcue{position:fixed;z-index:95;left:50%;top:18%;transform:translateX(-50%);font:700 56px var(--f-mono);color:var(--fg);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line2);border-radius:10px;padding:8px 22px;pointer-events:none}
+.jumpcue{position:fixed;z-index:1250;left:50%;top:18%;transform:translateX(-50%);font:700 56px var(--f-mono);color:var(--fg);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line2);border-radius:10px;padding:8px 22px;pointer-events:none}
 /* Low-level winds */
 :root{--wn0:#1d282e;--wn1:#2c5a47;--wn2:#f0c24a;--wn3:#ff8a3d;--wn4:#ff5161;--wn5:#a3061d;--wn-night:#2a3550}
 :root.light{--wn0:#e8eef1;--wn1:#bfe2cd;--wn2:#f2c94c;--wn3:#f08a3c;--wn4:#e04050;--wn5:#86081b;--wn-night:#b8c3d9}
@@ -349,6 +349,15 @@ body.wall .thkey .note,body.wall #thCarry,body.wall #thClear,body.wall #thAutoBt
 .wntab .w0 b{background:var(--wn0)}.wntab .w1 b{background:var(--wn1)}.wntab .w2 b{background:var(--wn2);color:#1b1b1b}.wntab .w3 b{background:var(--wn3);color:#1b1b1b}.wntab .w4 b{background:var(--wn4);color:#fff}.wntab .w5 b{background:var(--wn5);color:#fff}
 body.wall .wnread{font-size:18px}
 body.wall .wntab{font-size:20px}body.wall .wntab td b{font-size:20px}
+/* keep map panes (Leaflet uses z-index 400–1000) and framed pages inside their own layer so header pop-ups always sit on top */
+.leaflet-container,.view iframe,.view canvas{isolation:isolate}
+/* tab chooser */
+.tabpick .tplist{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:4px 18px;margin:4px 0 14px}
+.tabpick label{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:3px;font-size:14px;cursor:pointer}
+.tabpick label:hover{background:var(--raised)}.tabpick input{width:16px;height:16px;accent-color:var(--accent)}
+.tabpick label.off{color:var(--dim)}.tabpick .tpbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tabpick .note{margin:0 auto 0 0}
+.tabpick .khclose{margin-top:0}
+@media (max-width:560px){.tabpick .tplist{grid-template-columns:1fr}}
 /* Launch form */
 form.add{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));align-items:end}
 form.add label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
@@ -378,7 +387,7 @@ tr.manual td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     <div class="brand"><img class="logo-delta brandmark" alt="" src=""><h1>Metcon</h1><span class="sub">45 WS daily weather &amp; ops brief</span></div>
     <div class="clock"><span><b>Z</b><span id="clkZ">--:--</span></span><span><b>ET</b><span id="clkL">--:--</span></span></div>
     <div class="health"><button class="healthbtn idle" type="button" id="healthBtn" aria-expanded="false"><i></i><span id="healthTxt">Checking feeds…</span></button><div class="healthpop" id="healthPop" hidden></div></div>
-    <div class="hbtns"><button class="btn" id="btnKeys" type="button" title="Keyboard shortcuts (?)">?</button>
+    <div class="hbtns"><button class="btn" id="btnTabs" type="button" title="Choose which tabs to show">Tabs</button><button class="btn" id="btnKeys" type="button" title="Keyboard shortcuts (?)">?</button>
       <button class="btn" id="btnTheme" type="button" aria-pressed="false" title="Switch light / dark">Light</button>
       <button class="btn" id="btnWall" type="button" aria-pressed="false" title="Wall mode: full-screen layout for the briefing screen">Wall</button>
       <button class="btn primary" id="refreshAll" type="button">Refresh all</button>
@@ -431,7 +440,7 @@ tr.manual td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     <div class="act"><button class="btn sm" type="button" id="obsRefresh">Refresh</button></div></div>
   <div class="sumrow" id="obsSummary"></div>
   <div class="stations" id="stations"></div>
-  <p class="note">Precip is the sum of hourly METAR precip groups; stations without a precip sensor show "—". Lightning is auto-flagged from TS/LTG in the METARs. Set it from CGLSS or the lightning network with the selector, which overrides the auto flag for this briefing.</p>
+  <p class="note">Precip is the sum of hourly METAR precip groups; stations without a precip sensor show "—". Lightning is auto-flagged only when thunder is observed at the station (TS in the weather group, TSB/TSE remarks, or TS/LTG overhead); VCTS and distant lightning (LTG DSNT) are not counted. Set it from CGLSS or the lightning network with the selector, which overrides the auto flag for this briefing.</p>
 </div>
 
 <!-- Threat matrix -->
@@ -694,8 +703,8 @@ const LOGO_DELTA="data:image/webp;base64,UklGRqIwAABXRUJQVlA4WAoAAAAQAAAA7wAAPwE
 document.querySelectorAll("img.logo-patch").forEach(i=>i.src=LOGO_PATCH);document.querySelectorAll("img.logo-delta").forEach(i=>i.src=LOGO_DELTA);
 
 "use strict";
-const NAV=[["launch","Launch Schedule"],["obs","Past 24 h"],["impacts","Impacts"],["threats","Threat Matrix"],["winds","Wind Analysis"],["analysis","Model Analysis"],["skewt","Skew-T"],["guidance","Prog Charts"],["models","Windy"],["ncep","SPC Model Viewer"],["meteogram","Meteogram"],["spc","SPC/WPC"],["tropics","Tropics"],["sat","Satellite"],["radar","Radar"],["planning","Planning Forecast","https://45thweathersquadron.nebula.spaceforce.mil/pages/planningAndAviationForecastProducts.html"],["room","Around the Room"]];
-const TABS=NAV.filter(t=>!t[2]);
+const NAV_ALL=[["launch","Launch Schedule"],["obs","Past 24 h"],["impacts","Impacts"],["threats","Threat Matrix"],["winds","Wind Analysis"],["analysis","Model Analysis"],["skewt","Skew-T"],["guidance","Prog Charts"],["models","Windy"],["ncep","SPC Model Viewer"],["meteogram","Meteogram"],["spc","SPC/WPC"],["tropics","Tropics"],["sat","Satellite"],["radar","Radar"],["planning","Planning Forecast","https://45thweathersquadron.nebula.spaceforce.mil/pages/planningAndAviationForecastProducts.html"],["room","Around the Room"]];
+
 const CAPE={lat:28.4884,lon:-80.5778};
 const STATIONS=[{id:"KTTS",name:"KSC",full:"Shuttle Landing Facility"},{id:"KXMR",name:"Cape",full:"Cape Canaveral SFS"},{id:"KCOF",name:"Patrick SFB",full:"Patrick SFB"}];
 const $=s=>document.querySelector(s);
@@ -707,6 +716,14 @@ const fmtZ=d=>`${pad(d.getUTCDate())}/${pad(d.getUTCHours())}${pad(d.getUTCMinut
 const fmtL=d=>d.toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 const fmtLT=d=>d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hour12:false});
 const stamp=()=>`updated ${fmtZ(new Date())}`;
+/* Thunder AT the station only: TS in the present-weather group (TS, TSRA, -TSRA, +TSGR…), TSB/TSE begin-end remarks,
+   or TS/LTG reported overhead or at the station. VCTS, "LTG DSNT", "TS DSNT" and other vicinity/distant reports are not counted. */
+function metarTS(raw,pw){raw=raw.replace(/\bTSNO\b/g,"");const i=raw.indexOf(" RMK "),body=(i<0?raw:raw.slice(0,i)).split(/\s+/).slice(2),rmk=i<0?"":raw.slice(i+5);
+  const wx=body.concat(pw.map(w=>w.rawString||"")).filter(Boolean);
+  if(wx.some(w=>/^[-+]?TS[A-Z]*$/.test(w)))return "at";
+  if(/\bTS[BE]\d|\b(?:TS|LTG[A-Z]*)\s+(?:OHD|AT STN)\b/.test(rmk))return "at";
+  if(wx.some(w=>/^VCTS/.test(w))||/\b(?:TS|LTG[A-Z]*)\b/.test(rmk))return "dist";
+  return ""}
 async function getJSON(url,opt={}){const r=await fetch(url,{headers:{Accept:opt.accept||"application/geo+json, application/json"},cache:"no-store"});if(!r.ok)throw new Error(`${r.status} ${r.statusText}`);return r.json()}
 const kmh2kt=v=>v==null?null:v*0.539957, c2f=v=>v==null?null:v*9/5+32, mm2in=v=>v==null?null:v/25.4;
 
@@ -716,18 +733,25 @@ tick();setInterval(tick,15000);
 
 /* ---------- tabs ---------- */
 const loaded={};
+// which tabs show is a per-browser choice (Tabs button); hidden tabs drop out of the bar, number keys, wall-mode rotation and links
+let HIDDEN=new Set(store.get("hidden",[]));
+let NAV=[],TABS=[];
+function setNav(){NAV=NAV_ALL.filter(t=>!HIDDEN.has(t[0]));if(!NAV.some(t=>!t[2])){HIDDEN.delete(NAV_ALL[0][0]);NAV=NAV_ALL.filter(t=>!HIDDEN.has(t[0]))}TABS=NAV.filter(t=>!t[2])}
+setNav();
 const loaders={};
 const nav=$("#tabs");
-NAV.forEach(([id,label,href],i)=>{
+function buildNav(){nav.innerHTML="";NAV.forEach(([id,label,href],i)=>{
   if(href){const a=document.createElement("a");a.className="tab ext";a.href=href;a.target="_blank";a.rel="noopener";a.title="Opens in a new tab";a.innerHTML=`<span class="n">${pad(i+1)}</span>${label} <span aria-hidden="true">↗</span>`;nav.appendChild(a);return}
-  const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.id="t-"+id;b.setAttribute("aria-controls","v-"+id);b.innerHTML=`<span class="n">${pad(i+1)}</span>${label}`;b.onclick=()=>show(id,true);nav.appendChild(b)});
+  const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.id="t-"+id;b.setAttribute("aria-controls","v-"+id);b.innerHTML=`<span class="n">${pad(i+1)}</span>${label}`;b.onclick=()=>show(id,true);nav.appendChild(b)})}
+buildNav();
 function show(id,push){
-  if(!TABS.some(t=>t[0]===id))id="launch";
+  if(!TABS.some(t=>t[0]===id))id=TABS[0][0];
   TABS.forEach(([t])=>{$("#v-"+t).hidden=t!==id;$("#t-"+t).setAttribute("aria-selected",t===id)});
   $("#t-"+id).scrollIntoView({block:"nearest",inline:"nearest"});
   if(push){try{history.replaceState(null,"","#"+id)}catch{} store.set("tab",id)}
   if(loaders[id]&&FRESH_CFG[id]&&loaded[id]&&["warn","crit"].includes(freshState(id)))loaded[id]=false;
   if(id==="threats")thLoad();
+  if(id==="impacts")setTimeout(fitImp,0);
   if(id==="winds")setTimeout(()=>window.__metconWinds?.draw(),0);
   if(!loaded[id]&&loaders[id]){loaded[id]=true;loaders[id]()}
   else if(id==="meteogram"){drawMeteogram();window.__metconXs?.draw()}
@@ -771,6 +795,17 @@ function keyHelp(open){let h=$("#keyHelp");if(open===false||(open==null&&h)){h?.
     <dt>Esc</dt><dd>Close this, or leave wall mode</dd><dt>?</dt><dd>Show or hide this list</dd></dl></div>`;
   h.addEventListener("click",e=>{if(e.target===h)h.remove()});document.body.appendChild(h)}
 $("#btnKeys").onclick=()=>keyHelp();
+function applyTabs(){const cur=curTab();setNav();store.set("hidden",[...HIDDEN]);buildNav();renderWbLinks();
+  NAV_ALL.forEach(([t,,href])=>{if(!href&&$("#v-"+t))$("#v-"+t).hidden=true});show(TABS.some(t=>t[0]===cur)?cur:TABS[0][0],true);
+  if(document.body.classList.contains("wall"))renderWallBar()}
+function tabPicker(){keyHelp(false);const h=document.createElement("div");h.id="keyHelp";h.className="keyhelp tabpick";h.setAttribute("role","dialog");h.setAttribute("aria-label","Choose tabs");
+  const draw=()=>{h.innerHTML=`<div><h3>Show these tabs</h3><div class="tplist">${NAV_ALL.map(([id,l,href])=>`<label class="${HIDDEN.has(id)?"off":""}"><input type="checkbox" data-id="${id}"${HIDDEN.has(id)?"":" checked"}>${esc(l)}${href?" ↗":""}</label>`).join("")}</div>
+    <div class="tpbtns"><span class="note">Saved in this browser only. Hidden tabs are skipped by number keys and wall mode.</span><button class="btn sm" type="button" data-all>Show all</button><button class="btn sm khclose" type="button">Done</button></div></div>`};
+  draw();h.addEventListener("change",e=>{const c=e.target.closest("input[data-id]");if(!c)return;c.checked?HIDDEN.delete(c.dataset.id):HIDDEN.add(c.dataset.id);
+    if(!NAV_ALL.some(t=>!t[2]&&!HIDDEN.has(t[0]))){HIDDEN.delete(c.dataset.id);c.checked=true;return}applyTabs();c.closest("label").classList.toggle("off",!c.checked)});
+  h.addEventListener("click",e=>{if(e.target.closest("[data-all]")){HIDDEN.clear();applyTabs();draw();return}if(e.target===h||e.target.closest(".khclose"))h.remove()});
+  document.body.appendChild(h);h.querySelector("input")?.focus()}
+$("#btnTabs").onclick=tabPicker;
 document.addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(/INPUT|SELECT|TEXTAREA/.test(tg.tagName)||tg.isContentEditable)return;
   if(e.key==="Escape"&&$("#keyHelp")){keyHelp(false);e.stopImmediatePropagation();return}
@@ -859,8 +894,7 @@ function summarize(obs){
     if(G!=null&&(r.maxG==null||G>r.maxG)){r.maxG=G;r.tg=t}
     const P=o.precipitationLastHour?.value;
     if(P!=null){const k=t.toISOString().slice(0,13);if(!hourly[k]||t>hourly[k].t)hourly[k]={t,v:P}}
-    const raw=(o.rawMessage||"")+" "+(o.presentWeather||[]).map(w=>w.rawString||"").join(" ");
-    if(/\bTS|VCTS|\bLTG|TSB\d|TSE\d/.test(raw.replace(/^\S+\s+\S+/,"").replace(/\bTSNO\b/g,""))){r.ltg=true;r.ltgObs.push(t)}
+    const ts=metarTS(o.rawMessage||"",o.presentWeather||[]);if(ts==="at"){r.ltg=true;r.ltgObs.push(t)}else if(ts==="dist")r.ltgDist=(r.ltgDist||0)+1;
   }
   const hv=Object.values(hourly);if(hv.length)r.precip=mm2in(hv.reduce((a,b)=>a+b.v,0));
   return r;
@@ -872,7 +906,7 @@ function renderStation(s){
   const f=(v,d=0)=>v==null?"—":v.toFixed(d);const when=t=>t?fmtZ(t):"";
   const ov=store.get("ltg:"+s.id+":"+new Date().toISOString().slice(0,10),"auto");
   const yes=ov==="yes"||(ov==="auto"&&r.ltg);
-  const ltgDetail=ov!=="auto"?"Set by forecaster":r.ltg?`TS/LTG in ${r.ltgObs.length} ob${r.ltgObs.length>1?"s":""}, last ${fmtZ(r.ltgObs.sort((a,b)=>b-a)[0])}`:"No TS/LTG in METARs";
+  const ltgDetail=ov!=="auto"?"Set by forecaster":r.ltg?`Thunder at station in ${r.ltgObs.length} ob${r.ltgObs.length>1?"s":""}, last ${fmtZ(r.ltgObs.sort((a,b)=>b-a)[0])}`:r.ltgDist?`No thunder at station (${r.ltgDist} ob${r.ltgDist>1?"s":""} with distant/vicinity lightning, not counted)`:"No thunder at station in METARs";
   const dirs=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
   const wd=r.wd==null?"":dirs[Math.round(r.wd/22.5)%16]+" ";
   box.innerHTML=`<div class="kvs">
@@ -904,24 +938,28 @@ loaders.obs=loadObs;$("#obsRefresh").onclick=loadObs;
 /* ---------- 3 AFD ---------- */
 /* Impacts notes: autosaved in this browser; each new day starts from a first guess built from the latest NWS Melbourne AFD */
 const impBox=$("#impText");
+// shrink the Impacts text until it all fits in the box (starts at the normal size; never below 14 px)
+function fitImp(){if(!impBox||$("#v-impacts").hidden)return;const max=document.body.classList.contains("wall")?36:28;let f=max;impBox.style.fontSize=f+"px";
+  while(f>14&&impBox.scrollHeight>impBox.clientHeight+1){f-=1;impBox.style.fontSize=f+"px"}}
+new ResizeObserver(()=>fitImp()).observe(impBox);
 function afdSection(txt,name){const re=new RegExp("^\\."+name+"[^\\n]*\\n([\\s\\S]*?)(?=^&&|^\\$\\$|^\\.[A-Z][A-Z /]+\\.\\.\\.|^\\.[A-Z][A-Z /]+\\.\\s*$)","m");const m=txt.match(re);return m?m[1]:""}
 function afdSentences(t){return t.replace(/^Issued at[^\n]*\n/gm,"").replace(/^\(\d\dZ TAFs?\)\s*$/gim,"").replace(/\(previous\)/gi,"").replace(/\.\.\./g,": ").replace(/\s+/g," ").trim()
   .split(/(?<=[.!?])\s+(?=[A-Z(])/).map(s=>s.trim()).filter(s=>s.length>25&&!/^\(?\d\dZ TAFs?\)?/.test(s))}
-function afdPick(list,re,n,max=230){const out=[];for(const s of list){if(re.test(s)&&!out.includes(s)){out.push(s.length>max?s.slice(0,max).replace(/\s+\S*$/,"")+"…":s);if(out.length>=n)break}}return out}
+function afdPick(list,re,n){const out=[];for(const s of list){if(re.test(s)&&!out.includes(s)){out.push(s);if(out.length>=n)break}}return out}
 function afdFirstGuess(txt){
   const disc=afdSentences(afdSection(txt,"DISCUSSION")),avn=afdSentences(afdSection(txt,"AVIATION")),mar=afdSentences(afdSection(txt,"MARINE")),key=afdSentences(afdSection(txt,"KEY MESSAGES").replace(/^\s*-\s*/gm,""));
   const windRe=/\b(wind|winds|gust|gusts|gusty|breez)/i, shRe=/\b(shower|showers|rain|PoPs?|precip|storms?|convection)\b/i, ltRe=/\b(lightning|thunder|thunderstorms?|TSRA|instability)\b/i;
   const notLt=s=>!/\b(lightning|thunder)\b/i.test(s);
   let winds=afdPick(avn.filter(s=>/\bk(no)?ts?\b|knots/i.test(s)),windRe,2);if(winds.length<2)winds=winds.concat(afdPick(disc,windRe,2-winds.length));
   let showers=afdPick(disc.filter(notLt),shRe,3);if(!showers.length)showers=afdPick(key,shRe,2);
-  let lt=afdPick(disc,ltRe,1);if(!lt.length)lt=afdPick(avn.concat(mar),ltRe,1);
-  const short=t=>{t=t.replace(/^(?:However|Overall|Otherwise|Additionally|Meanwhile|Again|Generally|That said|As such|Then|At this time|For now|Currently),?\s+/i,"").replace(/\s*\((?![^)]*%)[^)]*\)/g,"")
-      .replace(/\bknots\b/gi,"kt").replace(/\bpercent\b/gi,"%").replace(/\s+%/g,"%").replace(/\bmiles per hour\b/gi,"mph").replace(/…$/,"").replace(/[.;:,]\s*$/,"");
-    if(t.length>115){const cuts=[...t.slice(0,118).matchAll(/;|, (?:with|and|but|as|mainly|while|which|especially|although)\b| as the\b/g)].map(m=>m.index).filter(x=>x>=40);
-      t=cuts.length?t.slice(0,cuts.at(-1)):t.slice(0,110).replace(/\s+\S*$/,"")+"…"}
-    return t.charAt(0).toUpperCase()+t.slice(1)};
-  const sec=(h,a,n)=>`${h}\n${a.length?[...new Set(a.slice(0,n).map(short))].map(x=>"• "+x).join("\n"):"• Nothing notable in the NWS discussion"}`;
-  return [sec("WINDS",winds,2),sec("SHOWERS",showers,2),sec("LIGHTNING",lt,1)].join("\n\n");
+  let lt=afdPick(disc,ltRe,2);if(lt.length<2)lt=lt.concat(afdPick(avn.concat(mar).filter(x=>!lt.includes(x)),ltRe,2-lt.length));
+  // full sentences; only very long ones are trimmed, and always at a clause break so a bullet never ends mid-thought or in "…"
+  const full=t=>{t=t.replace(/^[A-Z][A-Za-z/ -]{2,30}:\s+(?=[A-Z])/,"").replace(/^(?:However|Overall|Otherwise|Additionally|Meanwhile|Again|Generally|That said|As such|Then|At this time|For now|Currently),?\s+/i,"").replace(/\s*\((?![^)]*%)[^)]*\)/g,"")
+      .replace(/\bknots\b/gi,"kt").replace(/\bpercent\b/gi,"%").replace(/\s+%/g,"%").replace(/\bmiles per hour\b/gi,"mph").replace(/\s*(?:…|\.\.\.)\s*$/,"").replace(/[.;:,]\s*$/,"").trim();
+    if(t.length>260){const cuts=[...t.slice(0,262).matchAll(/;|, (?:with|and|but|as|while|which|although)\b| as the\b/g)].map(m=>m.index).filter(x=>x>=90);if(cuts.length)t=t.slice(0,cuts.at(-1))}
+    return t.charAt(0).toUpperCase()+t.slice(1)+"."};
+  const sec=(h,a,n)=>`${h}\n${a.length?[...new Set(a.slice(0,n).map(full))].map(x=>"- "+x).join("\n"):"- Nothing notable in the NWS discussion."}`;
+  return [sec("WINDS",winds,2),sec("SHOWERS",showers,2),sec("LIGHTNING",lt,2)].join("\n\n");
 }
 
 const etDay=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"America/New_York"});
@@ -932,14 +970,14 @@ function impMetaUpd(n){const m=$("#impMeta");
 async function impDraft(){
   $("#impMeta").textContent="building first guess from the latest NWS Melbourne discussion…";
   try{const l=await getJSON("https://api.weather.gov/products/types/AFD/locations/MLB");const p=await getJSON(`https://api.weather.gov/products/${l["@graph"][0].id}`);
-    const n={text:afdFirstGuess(p.productText||""),t:Date.now(),afd:Date.parse(p.issuanceTime),edited:false,v:2};
-    impBox.value=n.text;store.set("impacts",n);impMetaUpd(n)}
+    const n={text:afdFirstGuess(p.productText||""),t:Date.now(),afd:Date.parse(p.issuanceTime),edited:false,v:3};
+    impBox.value=n.text;setTimeout(fitImp,0);store.set("impacts",n);impMetaUpd(n)}
   catch(e){$("#impMeta").textContent=`Couldn't reach the NWS discussion (${e.message}). Type notes directly.`}}
 function impLoad(){const n=store.get("impacts",null);
-  if(n&&etDay(n.t)===etDay(Date.now())&&(n.edited||(n.afd&&n.v===2))){impBox.value=n.text;impMetaUpd(n);return}
+  if(n&&etDay(n.t)===etDay(Date.now())&&(n.edited||(n.afd&&n.v===3))){impBox.value=n.text;setTimeout(fitImp,0);impMetaUpd(n);return}
   if(n&&n.edited&&etDay(n.t)!==etDay(Date.now())){/* yesterday's notes: replace with a fresh first guess */}
   impDraft()}
-let impT;impBox.addEventListener("input",()=>{clearTimeout(impT);impT=setTimeout(()=>{const n={text:impBox.value,t:Date.now(),edited:true};store.set("impacts",n);impMetaUpd(n)},400)});
+let impT;impBox.addEventListener("input",()=>{fitImp();clearTimeout(impT);impT=setTimeout(()=>{const n={text:impBox.value,t:Date.now(),edited:true};store.set("impacts",n);impMetaUpd(n)},400)});
 const impAsk=(q,yes,fn)=>{$("#impAsk").textContent=q;$("#impYes").textContent=yes;impPending=fn;$("#impConfirm").hidden=false};
 $("#impClear").onclick=()=>impAsk("Clear today's notes?","Clear notes",()=>{impBox.value="";const n={text:"",t:Date.now(),edited:true};store.set("impacts",n);impMetaUpd(n);impBox.focus()});
 $("#impGuess").onclick=()=>{const n=store.get("impacts",null);if(n&&n.edited&&impBox.value.trim())impAsk("Replace your notes with a new first guess from the latest NWS discussion?","Replace",impDraft);else impDraft()};
@@ -948,7 +986,8 @@ $("#impYes").onclick=()=>{$("#impConfirm").hidden=true;const f=impPending;impPen
 impLoad();
 
 /* ---------- 4 analysis quad ---------- */
-const QUAD=[["pmsl","Surface — MSLP & wind"],["850mb","850 mb"],["700mb","700 mb"],["500mb","500 mb"]];
+// top of the atmosphere first: 500 | 700 across the top, 850 | surface across the bottom
+const QUAD=[["500mb","500 mb"],["700mb","700 mb"],["850mb","850 mb"],["pmsl","Surface — MSLP & wind"]];
 function loadQuad(){fresh("analysis",{t:Date.now(),label:"loaded"});
   const s=$("#mesoSector").value;store.set("sector",s);
   const q=$("#quad");q.innerHTML="";
@@ -1799,7 +1838,7 @@ function applyTheme(mode){document.documentElement.classList.toggle("light",mode
 const toggleTheme=()=>applyTheme(document.documentElement.classList.contains("light")?"dark":"light");
 $("#btnTheme").onclick=toggleTheme;$("#wbTheme").onclick=toggleTheme;
 applyTheme(store.get("theme","dark"));
-const curTab=()=>TABS.find(([t])=>!$("#v-"+t).hidden)?.[0]||"launch";
+const curTab=()=>TABS.find(([t])=>!$("#v-"+t).hidden)?.[0]||TABS[0][0];
 function stepTab(d){const ids=TABS.map(t=>t[0]);const n=ids[(ids.indexOf(curTab())+d+ids.length)%ids.length];show(n,true);renderWallBar();window.scrollTo(0,0)}
 let wbTimer=null;
 function setCycle(on){clearInterval(wbTimer);wbTimer=null;$("#wbCycle").checked=on;if(on)wbTimer=setInterval(()=>stepTab(1),(+$("#wbSecs").value)*1000)}
@@ -1810,7 +1849,8 @@ function renderWallBar(){if(!document.body.classList.contains("wall"))return;con
   $("#wbZ").textContent=`${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;$("#wbL").textContent=fmtLT(d);
   const i=NAV.findIndex(t=>t[0]===curTab());$("#wbTab").textContent=`${pad(i+1)} · ${NAV[i][1]}`}
 setInterval(renderWallBar,1000);
-$("#wbLinks").innerHTML=NAV.map((t,i)=>[t,i]).filter(([t])=>t[2]).map(([t,i])=>`<a class="btn sm" href="${esc(t[2])}" target="_blank" rel="noopener" title="Opens in a new tab">${pad(i+1)} ${esc(t[1])} ↗</a>`).join("");
+function renderWbLinks(){$("#wbLinks").innerHTML=NAV.map((t,i)=>[t,i]).filter(([t])=>t[2]).map(([t,i])=>`<a class="btn sm" href="${esc(t[2])}" target="_blank" rel="noopener" title="Opens in a new tab">${pad(i+1)} ${esc(t[1])} ↗</a>`).join("");}
+renderWbLinks();
 $("#btnWall").onclick=()=>setWall(!document.body.classList.contains("wall"));
 $("#wbExit").onclick=()=>setWall(false);
 $("#wbPrev").onclick=()=>stepTab(-1);$("#wbNext").onclick=()=>stepTab(1);
